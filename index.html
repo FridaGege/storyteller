@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Storyteller</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <div class="book-cover">
+      <div class="title-block">
+        <h1>Storyteller</h1>
+        <p>spolu s AI vytvořte příběh v knižní atmosféře</p>
+      </div>
+      <div class="intro-card">
+        <p>Vyberte délku dobrodružství, napište svou větu a AI doplní další. Společně vytvoříte hotový příběh.</p>
+      </div>
+    </div>
+
+    <main class="reader-shell">
+      <section class="story-controls">
+        <div class="control-row">
+          <label for="length-select">Počet vět:</label>
+          <select id="length-select">
+            <option value="10">10 vět</option>
+            <option value="20">20 vět</option>
+            <option value="30">30 vět</option>
+          </select>
+        </div>
+        <div class="control-row">
+          <label for="sentence-input">Napiš větu:</label>
+          <textarea id="sentence-input" rows="4" maxlength="200" placeholder="Začni svůj příběh..." spellcheck="true"></textarea>
+        </div>
+        <div class="buttons-row">
+          <button id="submit-btn" class="primary">Pokračovat</button>
+          <button id="reset-btn" class="secondary">Restartovat</button>
+        </div>
+        <div class="status-text" id="status-text">Stav: čeká na první větu.</div>
+      </section>
+
+      <section class="story-preview">
+        <div class="page-header">
+          <h2>Průběh příběhu</h2>
+          <span id="progress-count">0 / 10 vět</span>
+        </div>
+        <div class="story-lines" id="story-lines">
+          <p class="empty-state">Zde se objeví vaše věty a věty AI.</p>
+        </div>
+      </section>
+
+      <section class="final-story hidden" id="final-story">
+        <div class="page-header">
+          <h2>Hotový příběh</h2>
+        </div>
+        <div class="final-text" id="final-text"></div>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
