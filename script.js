@@ -55,8 +55,16 @@ function extractKeyword(sentence) {
     .split(/\s+/)
     .filter(Boolean);
 
-  const important = words.filter((word) => word.length >= 5);
-  return important.length ? important[important.length - 1] : words[words.length - 1] || "příběh";
+  const stopwords = [
+    "který", "která", "které", "které", "protože", "proto", "zatímco", "když", "něco", "někdo",
+    "tento", "tato", "tohle", "pak", "poté", "pak", "také", "jeho", "její", "jejich",
+  ];
+
+  const important = words.filter((word) => word.length >= 5 && !stopwords.includes(word));
+  if (important.length) {
+    return important[important.length - 1];
+  }
+  return "tajemství";
 }
 
 function generateAiSentence(playerSentence, isFirst = false) {
@@ -69,16 +77,18 @@ function generateAiSentence(playerSentence, isFirst = false) {
   ];
 
   const continuationTemplates = [
-    "Vyrostlo to z poslední scény jako nové jiskření, které přivedlo děj k {WORD}.",
-    "Nasledoval z toho nový okamžik a ten znovu nasměroval příběh k {WORD}.",
-    "Odehrávalo se zde něco jinak; za rohem se začalo rodit téma {WORD}.",
-    "Právě tento obrat znamenal, že se vše posunulo dál ke {WORD}.",
-    "Ten detail otevřel cestu novému tajemství o {WORD}.",
-    "Z nových stínů se pomalu vynořilo něco spojeného s {WORD}.",
-    "Náhle se tempo změnilo a celá pasáž se začala otáčet kolem {WORD}.",
-    "Do série slov vstoupilo ticho, které následně odhalilo {WORD}.",
-    "V dalším okamžiku se jednalo především o {WORD}, který příběhu dal nový směr.",
-    "A právě ta předchozí věta připravila půdu pro další obraz s {WORD}.",
+    "Příběh se od toho okamžiku otočil k {WORD} a odhalil další tajemství.",
+    "Namísto opakování se objevilo nové drama kolem {WORD}.",
+    "Z toho vznikl nový směr, kde hlavním motivem bylo {WORD}.",
+    "Celý děj zazářil jinak, když se pozornost přesunula k {WORD}.",
+    "Tento obrat vyvolal další kapitolu, ve které hrálo roli {WORD}.",
+    "Za rohem se začalo rýsovat jiné téma než to předešlé: {WORD}.",
+    "Po této větě se začal vyvíjet nový obraz spojený s {WORD}.",
+    "V následujícím okamžiku se soustředění přesunulo na {WORD}.",
+    "Vznikla nová vrstva příběhu, jejímž srdcem se stalo {WORD}.",
+    "A právě to otevřelo dveře dalšímu dobrodružství souvisejícímu s {WORD}.",
+    "Otvřelo se nové okno do světa {WORD}, kde se příběh posunul dál.",
+    "Náhle se v příběhu objevilo něco nového, co směřovalo ke {WORD}.",
   ];
 
   if (isFirst || !playerSentence.trim()) {
